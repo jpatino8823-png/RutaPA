@@ -1,0 +1,6 @@
+{
+  "appId": "com.jose.rutapa",
+  "appName": "RutaPA",
+  "webDir": "www",
+  "android": { "allowMixedContent": false }
+}

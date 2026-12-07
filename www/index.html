@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RutaPA</title>
+<link rel="stylesheet" href="lib/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div id="map"></div>
+<div id="update" class="hidden"></div>
+<div id="top">
+  <input id="q" placeholder="¿A dónde vamos?" enterkeyhint="search">
+  <button id="go">🔍</button>
+</div>
+<div id="results" class="hidden"></div>
+<div id="info" class="hidden"></div>
+<div id="banner" class="hidden"></div>
+<div id="bar">
+  <button id="bReport">📢<span>Reportar</span></button>
+  <button id="bBus">🚌<span>Buses</span></button>
+  <button id="bTraffic" class="on">🚦<span>Tráfico</span></button>
+  <button id="bNight">🌙<span>Noche</span></button>
+</div>
+<div id="sheet" class="hidden"></div>
+<script src="lib/leaflet.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body></html>

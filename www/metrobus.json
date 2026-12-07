@@ -1,0 +1,12 @@
+{
+  "aviso": "Rutas reales de MiBus (códigos publicados en prensa, 2026). Los horarios aún NO están confirmados: complétalos desde el sitio oficial de MiBus editando este archivo en GitHub; la app lo lee sin reinstalar.",
+  "rutas": [
+    { "codigo": "T098", "nombre": "Metro Villa Zaita – Corredor Norte – Ciudad de la Salud – Merca Panamá", "primera": null, "ultima": null, "frecuencia_min": null },
+    { "codigo": "T060", "nombre": "Corredor Norte – Albrook", "primera": null, "ultima": null, "frecuencia_min": null },
+    { "codigo": "T160", "nombre": "El Valle – Corredor Norte – Albrook", "primera": null, "ultima": null, "frecuencia_min": null },
+    { "codigo": "A096", "nombre": "Vía Panamá Norte – Metro Cerro Viento", "primera": null, "ultima": null, "frecuencia_min": null },
+    { "codigo": "N067", "nombre": "Ciudad Bolívar", "primera": null, "ultima": null, "frecuencia_min": null },
+    { "codigo": "C974", "nombre": "Gran Estación – Ciudad de la Salud – Merca Panamá", "primera": null, "ultima": null, "frecuencia_min": null },
+    { "codigo": "E618", "nombre": "Metro Cerro Viento – Brisas del Golf – Paseo del Norte", "primera": null, "ultima": null, "frecuencia_min": null }
+  ]
+}
