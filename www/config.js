@@ -7,6 +7,6 @@ window.APP_CONFIG = {
   // Sirve para que los usuarios puedan ENVIAR reportes. Sin token la app solo LEE reportes.
   GITHUB_TOKEN: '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',
   // Capa de tráfico en vivo (opcional, gratis en developer.tomtom.com)
-  TOMTOM_KEY: '',
+  TOMTOM_KEY: 'SdZV7qZsLiRQAT59vDFlLr269KrWGZEq',
   CENTER: [8.9824, -79.5199]
 };
