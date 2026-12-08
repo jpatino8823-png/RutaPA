@@ -1,7 +1,7 @@
 name: Build APK
 on:
   push:
-    tags: ['v*']
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: write
@@ -14,19 +14,24 @@ jobs:
         with: { node-version: 20 }
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 21 }
-      - name: Versión
+      - name: Versión automática
         run: |
-          V="${GITHUB_REF_NAME#v}"
-          case "$V" in [0-9]*.[0-9]*.[0-9]*) ;; *) V="1.0.0" ;; esac
+          V="1.0.${GITHUB_RUN_NUMBER}"
           echo "VERSION=$V" >> $GITHUB_ENV
           sed -i "s/__VERSION__/$V/" www/config.js
+      - name: Inyectar claves desde Secrets
+        env:
+          GH_PAT: ${{ secrets.REPORTES_TOKEN }}
+          TT_KEY: ${{ secrets.TOMTOM_KEY }}
+        run: sed -i "s|__GITHUB_TOKEN__|$GH_PAT|; s|__TOMTOM_KEY__|$TT_KEY|" www/config.js
       - run: npm install
       - run: npm run build
       - run: npx cap add android
       - name: Permisos y versión Android
         run: |
           sed -i "s/versionCode 1/versionCode ${GITHUB_RUN_NUMBER}/; s/versionName \"1.0\"/versionName \"${VERSION}\"/" android/app/build.gradle
-          sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.VIBRATE" />#' android/app/src/main/AndroidManifest.xml
+          sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <uses-permission android:name="android.permission.VIBRATE" />\n    <uses-feature android:name="android.hardware.location.gps" android:required="false" />#' android/app/src/main/AndroidManifest.xml
+          grep -n "ACCESS_FINE_LOCATION" android/app/src/main/AndroidManifest.xml
       - run: npx cap sync android
       - name: Firma fija (para que las actualizaciones se instalen encima)
         run: |
@@ -40,6 +45,8 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: RutaPA, path: "RutaPA-*.apk" }
       - name: Publicar release
-        if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
-        with: { files: "RutaPA-*.apk" }
+        with:
+          tag_name: v${{ env.VERSION }}
+          name: RutaPA ${{ env.VERSION }}
+          files: "RutaPA-*.apk"

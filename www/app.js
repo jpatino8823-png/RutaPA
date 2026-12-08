@@ -43,10 +43,11 @@ async function startGPS() {
   };
   try {
     if (Cap.Geolocation) {
-      await Cap.Geolocation.requestPermissions();
+      const perm = await Cap.Geolocation.requestPermissions();
+      if (perm.location === 'denied') notify('Activa el permiso de ubicación en Ajustes → Apps → RutaPA');
       Cap.Geolocation.watchPosition({ enableHighAccuracy: true }, (p, err) => { if (p) onPos(p); });
     } else navigator.geolocation.watchPosition(onPos, console.warn, { enableHighAccuracy: true });
-  } catch (e) { console.warn(e); }
+  } catch (e) { notify('No se pudo iniciar el GPS: ' + (e.message || e)); }
 }
 map.on('dragstart', () => follow = false);
 
@@ -120,9 +121,14 @@ window.sendReport = async type => {
 let trafficTiles = null;
 function setTraffic() {
   trafficTiles?.remove(); trafficTiles = null;
-  if (trafficOn && cfg.TOMTOM_KEY)
-    trafficTiles = L.tileLayer(`https://api.tomtom.com/traffic/map/4/tile/flow/relative0/{z}/{x}/{y}.png?key=${cfg.TOMTOM_KEY}`, { opacity: .8, maxZoom: 18 }).addTo(map);
-  else if (trafficOn) notify('Tráfico: agrega TOMTOM_KEY en config.js');
+  if (!trafficOn) return;
+  if (!cfg.TOMTOM_KEY) return notify('Tráfico: falta la clave TOMTOM_KEY (se agrega como secreto en GitHub)');
+  let warned = false;
+  trafficTiles = L.tileLayer(`https://api.tomtom.com/traffic/map/4/tile/flow/relative/{z}/{x}/{y}.png?key=${cfg.TOMTOM_KEY}`, { opacity: .85, maxZoom: 18, tileSize: 256 });
+  trafficTiles.on('tileerror', () => { if (!warned) { warned = true; notify('TomTom rechazó la clave: revisa que tenga Traffic API activado'); } });
+  let ok = false;
+  trafficTiles.on('tileload', () => { if (!ok) { ok = true; notify('Capa de tráfico cargada. Acerca el mapa a una avenida grande para ver colores.'); } });
+  trafficTiles.addTo(map);
 }
 
 /* ---------- Búsqueda y ruta ---------- */
@@ -208,3 +214,5 @@ map.on('click', () => { $('sheet').classList.add('hidden'); $('results').classLi
 if (new Date().getHours() >= 19 || new Date().getHours() < 5) $('bNight').click();
 
 startGPS(); loadReports(); setTraffic(); checkUpdate();
+
+$('ver').textContent = 'v' + cfg.VERSION;
