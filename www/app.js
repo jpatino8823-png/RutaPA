@@ -43,10 +43,11 @@ async function startGPS() {
   };
   try {
     if (Cap.Geolocation) {
-      await Cap.Geolocation.requestPermissions();
+      const perm = await Cap.Geolocation.requestPermissions();
+      if (perm.location === 'denied') notify('Activa el permiso de ubicación en Ajustes → Apps → RutaPA');
       Cap.Geolocation.watchPosition({ enableHighAccuracy: true }, (p, err) => { if (p) onPos(p); });
     } else navigator.geolocation.watchPosition(onPos, console.warn, { enableHighAccuracy: true });
-  } catch (e) { console.warn(e); }
+  } catch (e) { notify('No se pudo iniciar el GPS: ' + (e.message || e)); }
 }
 map.on('dragstart', () => follow = false);
 
